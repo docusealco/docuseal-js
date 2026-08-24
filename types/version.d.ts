@@ -1,2 +1,2 @@
-declare const _default: "1.0.24";
+declare const _default: "1.0.25";
 export default _default;

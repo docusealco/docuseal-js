@@ -34,7 +34,7 @@ export type CreateSubmissionDocumentFieldAreaParams = {
      */
     page: number;
     /**
-     * Option string value for 'radio' and 'multiple' select field types.
+     * Option string value for `radio` and `multiple` select field types.
      */
     option?: string;
 };
@@ -68,7 +68,7 @@ export type CreateSubmissionDocumentFieldParams = {
      */
     areas?: Array<CreateSubmissionDocumentFieldAreaParams>;
     /**
-     * An array of option values for 'select' field type.
+     * An array of option values for `select` field type.
      */
     options?: Array<string>;
 };
@@ -106,7 +106,7 @@ export type CreateSubmissionFromDocxRequest = {
         [key: string]: unknown;
     };
     /**
-     * Pass 'random' to send signature request emails to all parties right away. The order is 'preserved' by default so the second party will receive a signature request email only after the document is signed by the first party.
+     * Pass `random` to send signature request emails to all parties right away. The order is `preserved` by default so the second party will receive a signature request email only after the document is signed by the first party.
      */
     order?: SubmittersOrder;
     /**
@@ -187,7 +187,7 @@ export type CreateSubmissionFromHtmlRequest = {
      */
     send_sms?: boolean;
     /**
-     * Pass 'random' to send signature request emails to all parties right away. The order is 'preserved' by default so the second party will receive a signature request email only after the document is signed by the first party.
+     * Pass `random` to send signature request emails to all parties right away. The order is `preserved` by default so the second party will receive a signature request email only after the document is signed by the first party.
      */
     order?: SubmittersOrder;
     /**
@@ -256,7 +256,7 @@ export type CreateSubmissionFromPdfRequest = {
      */
     send_sms?: boolean;
     /**
-     * Pass 'random' to send signature request emails to all parties right away. The order is 'preserved' by default so the second party will receive a signature request email only after the document is signed by the first party.
+     * Pass `random` to send signature request emails to all parties right away. The order is `preserved` by default so the second party will receive a signature request email only after the document is signed by the first party.
      */
     order?: SubmittersOrder;
     /**
@@ -328,7 +328,7 @@ export type CreateSubmissionRequest = {
      */
     send_sms?: boolean;
     /**
-     * Pass 'random' to send signature request emails to all parties right away. The order is 'preserved' by default so the second party will receive a signature request email only after the document is signed by the first party.
+     * Pass `random` to send signature request emails to all parties right away. The order is `preserved` by default so the second party will receive a signature request email only after the document is signed by the first party.
      */
     order?: SubmittersOrder;
     /**
@@ -591,7 +591,7 @@ export type CreateTemplateDocumentFieldAreaParams = {
      */
     page: number;
     /**
-     * Option string value for 'radio' and 'multiple' select field types.
+     * Option string value for `radio` and `multiple` select field types.
      */
     option?: string;
 };
@@ -625,7 +625,7 @@ export type CreateTemplateDocumentFieldParams = {
      */
     areas?: Array<CreateTemplateDocumentFieldAreaParams>;
     /**
-     * An array of option values for 'select' field type.
+     * An array of option values for `select` field type.
      */
     options?: Array<string>;
     validation?: CreateTemplateDocumentFieldValidationParams;
@@ -1481,7 +1481,7 @@ export type SubmissionListItem = {
     template?: TemplateSummary;
     created_by_user: User | null;
 };
-export type SubmissionSource = "invite" | "bulk" | "api" | "embed" | "link";
+export type SubmissionSource = "invite" | "bulk" | "api" | "embed" | "mcp" | "link" | "self";
 export type SubmissionStatus = "completed" | "declined" | "expired" | "pending";
 export type SubmissionSubmitter = {
     /**
@@ -2151,7 +2151,7 @@ export type TemplateList = {
     data: Array<Template>;
     pagination: Pagination;
 };
-export type TemplateSource = "native" | "api" | "embed";
+export type TemplateSource = "native" | "api" | "embed" | "mcp";
 export type TemplateSubmitter = {
     /**
      * The name of the submitter.
