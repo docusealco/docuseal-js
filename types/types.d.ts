@@ -149,7 +149,7 @@ export type CreateSubmissionFromDocxRequest = {
 };
 export type CreateSubmissionFromHtmlDocumentParams = {
     /**
-     * Document name. Random uuid will be assigned when not specified.
+     * Document name. Submission or template name is used when not specified.
      */
     name?: string;
     /**
@@ -432,7 +432,7 @@ export type CreateSubmissionSubmitterFieldPreferencesParams = {
      */
     valign?: FieldValign;
     /**
-     * The data format for different field types.<br>- Date field: accepts formats such as DD/MM/YYYY (default: MM/DD/YYYY).<br>- Signature field: accepts drawn, typed, drawn_or_typed (default), or upload.<br>- Number field: accepts currency formats such as usd, eur, gbp.
+     * The data format for different field types.<br>- Date field: accepts formats such as DD/MM/YYYY (default: MM/DD/YYYY for US English accounts, DD/MM/YYYY for others).<br>- Signature field: accepts drawn, typed, drawn_or_typed, drawn_or_upload, or upload (all options are available by default).<br>- Number field: accepts currency formats such as usd, eur, gbp.
      */
     format?: string;
     /**
@@ -444,7 +444,7 @@ export type CreateSubmissionSubmitterFieldPreferencesParams = {
      */
     currency?: Currency;
     /**
-     * Set `true` to make sensitive data masked on the document.
+     * Set `true` to make sensitive data masked on the document. Pass a number to keep the first characters visible (e.g., 4), or a negative number to keep the last ones (e.g., -4).
      */
     mask?: number | boolean;
     /**
@@ -664,7 +664,7 @@ export type CreateTemplateDocumentFieldPreferencesParams = {
      */
     valign?: FieldValign;
     /**
-     * The data format for different field types.<br>- Date field: accepts formats such as DD/MM/YYYY (default: MM/DD/YYYY).<br>- Signature field: accepts drawn, typed, drawn_or_typed (default), or upload.<br>- Number field: accepts currency formats such as usd, eur, gbp.
+     * The data format for different field types.<br>- Date field: accepts formats such as DD/MM/YYYY (default: MM/DD/YYYY for US English accounts, DD/MM/YYYY for others).<br>- Signature field: accepts drawn, typed, drawn_or_typed, drawn_or_upload, or upload (all options are available by default).<br>- Number field: accepts currency formats such as usd, eur, gbp.
      */
     format?: string;
     /**
@@ -676,7 +676,7 @@ export type CreateTemplateDocumentFieldPreferencesParams = {
      */
     currency?: Currency;
     /**
-     * Set `true` to make sensitive data masked on the document.
+     * Set `true` to make sensitive data masked on the document. Pass a number to keep the first characters visible (e.g., 4), or a negative number to keep the last ones (e.g., -4).
      */
     mask?: number | boolean;
     /**
@@ -755,7 +755,7 @@ export type CreateTemplateFromHtmlDocumentParams = {
      */
     html: string;
     /**
-     * Document name. Random uuid will be assigned when not specified.
+     * Document name. Template name is used when not specified.
      */
     name?: string;
 };
@@ -1087,7 +1087,10 @@ export type FormData = {
      * The submission URL.
      */
     submission_url: string;
-    template: TemplateSummary;
+    /**
+     * The template the submission was created from. `null` when the submission was created without a template.
+     */
+    template: TemplateSummary | null;
     submission: FormSubmission;
 };
 export type FormDeclinedEvent = {
@@ -1261,7 +1264,10 @@ export type Submission = {
      * The list of submitters.
      */
     submitters: Array<SubmissionSubmitter>;
-    template?: TemplateSummary;
+    /**
+     * The template the submission was created from. `null` when the submission was created without a template.
+     */
+    template: TemplateSummary | null;
     created_by_user: User | null;
     /**
      * An array of events related to the submission.
@@ -1399,7 +1405,7 @@ export type SubmissionEvent = {
         [key: string]: unknown;
     };
 };
-export type SubmissionEventType = "send_email" | "bounce_email" | "complaint_email" | "send_reminder_email" | "send_sms" | "send_2fa_sms" | "open_email" | "click_email" | "click_sms" | "phone_verified" | "start_form" | "start_verification" | "complete_verification" | "view_form" | "invite_party" | "complete_form" | "decline_form" | "api_complete_form";
+export type SubmissionEventType = "send_email" | "bounce_email" | "complaint_email" | "fail_sms" | "send_reminder_email" | "send_sms" | "send_2fa_sms" | "send_2fa_email" | "open_email" | "click_email" | "click_sms" | "phone_verified" | "email_verified" | "start_form" | "start_verification" | "complete_verification" | "start_kba" | "complete_kba" | "fail_kba" | "view_form" | "invite_party" | "complete_form" | "decline_form" | "delegate_form" | "api_complete_form";
 export type SubmissionExpiredEvent = {
     /**
      * The event type.
@@ -1478,7 +1484,10 @@ export type SubmissionListItem = {
      * The list of submitters.
      */
     submitters: Array<SubmitterSummary>;
-    template?: TemplateSummary;
+    /**
+     * The template the submission was created from. `null` when the submission was created without a template.
+     */
+    template: TemplateSummary | null;
     created_by_user: User | null;
 };
 export type SubmissionSource = "invite" | "bulk" | "api" | "embed" | "mcp" | "link" | "self";
@@ -1624,7 +1633,10 @@ export type SubmissionUpdateResult = {
      * The list of submitters.
      */
     submitters: Array<SubmissionSubmitter>;
-    template?: TemplateSummary;
+    /**
+     * The template the submission was created from. `null` when the submission was created without a template.
+     */
+    template: TemplateSummary | null;
     created_by_user: User | null;
     /**
      * An array of completed or signed documents of the submission.
@@ -2237,7 +2249,6 @@ export type UpdateSubmitterFieldParams = {
      * Set `true` to make the field required.
      */
     required?: boolean;
-    validation?: UpdateSubmitterFieldValidationParams;
     preferences?: UpdateSubmitterFieldPreferencesParams;
 };
 /**
@@ -2273,7 +2284,7 @@ export type UpdateSubmitterFieldPreferencesParams = {
      */
     valign?: FieldValign;
     /**
-     * The data format for different field types.<br>- Date field: accepts formats such as DD/MM/YYYY (default: MM/DD/YYYY).<br>- Signature field: accepts drawn, typed, drawn_or_typed (default), or upload.<br>- Number field: accepts currency formats such as usd, eur, gbp.
+     * The data format for different field types.<br>- Date field: accepts formats such as DD/MM/YYYY (default: MM/DD/YYYY for US English accounts, DD/MM/YYYY for others).<br>- Signature field: accepts drawn, typed, drawn_or_typed, drawn_or_upload, or upload (all options are available by default).<br>- Number field: accepts currency formats such as usd, eur, gbp.
      */
     format?: string;
     /**
@@ -2285,38 +2296,13 @@ export type UpdateSubmitterFieldPreferencesParams = {
      */
     currency?: Currency;
     /**
-     * Set `true` to make sensitive data masked on the document.
+     * Set `true` to make sensitive data masked on the document. Pass a number to keep the first characters visible (e.g., 4), or a negative number to keep the last ones (e.g., -4).
      */
     mask?: number | boolean;
     /**
      * An array of signature reasons to choose from.
      */
     reasons?: Array<string>;
-};
-/**
- * Field validation rules.
- */
-export type UpdateSubmitterFieldValidationParams = {
-    /**
-     * HTML field validation pattern string based on https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/pattern specification.
-     */
-    pattern?: string;
-    /**
-     * A custom error message to display on validation failure.
-     */
-    message?: string;
-    /**
-     * Minimum allowed number value or date depending on field type.
-     */
-    min?: number | string;
-    /**
-     * Maximum allowed number value or date depending on field type.
-     */
-    max?: number | string;
-    /**
-     * Increment step for number field. Pass 1 to accept only integers, or 0.01 to accept decimal currency.
-     */
-    step?: number;
 };
 /**
  * Custom signature request email message.
@@ -2396,7 +2382,7 @@ export type UpdateSubmitterRequest = {
 };
 export type UpdateTemplateDocumentsDocumentParams = {
     /**
-     * Document name. Random uuid will be assigned when not specified.
+     * Document name. File name from the URL or template name is used when not specified.
      */
     name?: string;
     /**
@@ -2436,6 +2422,10 @@ export type UpdateTemplateRequest = {
      */
     name?: string;
     /**
+     * Your application-specific unique string key to identify this template within your app.
+     */
+    external_id?: string;
+    /**
      * The folder's name to which the template should be moved.
      */
     folder_name?: string;
@@ -2468,7 +2458,7 @@ export type User = {
 };
 export type GetTemplatesQuery = {
     /**
-     * The unique identifier of the template to start the list from. It allows you to receive only templates with an ID greater than the specified value. Pass ID value from the `pagination.next` response to load the next batch of templates.
+     * The unique identifier of the template to start the list from. It allows you to receive only templates with an ID less than the specified value. Pass ID value from the `pagination.next` response to load the next batch of templates.
      */
     after?: number;
     /**
@@ -2476,7 +2466,7 @@ export type GetTemplatesQuery = {
      */
     archived?: boolean;
     /**
-     * The unique identifier of the template to end the list with. It allows you to receive only templates with an ID less than the specified value.
+     * The unique identifier of the template to end the list with. It allows you to receive only templates with an ID greater than the specified value.
      */
     before?: number;
     /**
@@ -2511,7 +2501,7 @@ export type UpdateTemplateData = UpdateTemplateRequest;
 export type UpdateTemplateResponse = TemplateUpdateResult;
 export type GetSubmissionsQuery = {
     /**
-     * The unique identifier of the submission to start the list from. It allows you to receive only submissions with an ID greater than the specified value. Pass ID value from the `pagination.next` response to load the next batch of submissions.
+     * The unique identifier of the submission to start the list from. It allows you to receive only submissions with an ID less than the specified value. Pass ID value from the `pagination.next` response to load the next batch of submissions.
      */
     after?: number;
     /**
@@ -2519,7 +2509,7 @@ export type GetSubmissionsQuery = {
      */
     archived?: boolean;
     /**
-     * The unique identifier of the submission that marks the end of the list. It allows you to receive only submissions with an ID less than the specified value.
+     * The unique identifier of the submission that marks the end of the list. It allows you to receive only submissions with an ID greater than the specified value.
      */
     before?: number;
     /**
@@ -2574,11 +2564,11 @@ export type UpdateSubmitterData = UpdateSubmitterRequest;
 export type UpdateSubmitterResponse = SubmitterUpdateResult;
 export type GetSubmittersQuery = {
     /**
-     * The unique identifier of the submitter to start the list from. It allows you to receive only submitters with an ID greater than the specified value. Pass ID value from the `pagination.next` response to load the next batch of submitters.
+     * The unique identifier of the submitter to start the list from. It allows you to receive only submitters with an ID less than the specified value. Pass ID value from the `pagination.next` response to load the next batch of submitters.
      */
     after?: number;
     /**
-     * The unique identifier of the submitter to end the list with. It allows you to receive only submitters with an ID less than the specified value.
+     * The unique identifier of the submitter to end the list with. It allows you to receive only submitters with an ID greater than the specified value.
      */
     before?: number;
     /**
